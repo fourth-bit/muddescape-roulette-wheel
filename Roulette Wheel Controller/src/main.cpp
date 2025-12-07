@@ -59,8 +59,7 @@ void loop() {
   }
 
   if (g_puzzle.CheckSolution() && !g_activate) {
-    Serial.println("Solved");
-    g_activate = true;
+    solve_puzzle();
   }
 
   puzzle.update();
@@ -69,6 +68,7 @@ void loop() {
 
 void solve_puzzle() {
   Serial.println("Solved");
+  puzzle.call_remote_fn("Roulette Wheel Door Opener", "Unlock Door");
   g_activate = true;
 }
 
@@ -78,6 +78,7 @@ void reset_puzzle() {
   // We had 32 working before, but 27 and 14 should work with a pulldown resistor
   g_switches = ReedSwitchManagement({ 13, 15, 21, 34 });
   g_puzzle = Puzzle({ 3, 0, 1, 2, 1, 2, 3, 0 });
+  puzzle.call_remote_fn("Roulette Wheel Door Opener", "Lock Door");
   g_activate = false;
 }
 
